@@ -1,0 +1,69 @@
+##################################################################
+#                      Plugin de Lupulus                         #
+#                        ShellCommand                            #
+#                  V1.5.2 - Minecraft 1.21.1                     #
+##################################################################
+#Langue par défault : "fr" = french, "en" = english
+default-language: "fr"
+
+log-info: false    # Activer/désactiver les logs d'information (désactiver recommandé)
+log-warning: true  # Activer/désactiver les logs d'avertissement
+log-severe: true   # Activer/désactiver les logs sévères
+
+# Mode d'envoie des messages (dans le dossier languages) "0"=Pas de message, "1"=Envoyé au joueur, "2"=Envoyé à la consols, "3"=Envoyé à tout les joueurs.
+scripts:
+  send-mode: 2
+
+scripts-list:
+  # First script /!\ WARNING /!\ -> NameOfScripts-list = scriptname
+  example1:
+    scriptname: "example1"                # Nom du script Shell présent dans /Scripts sans le ".sh"
+    description: "Script qui vérifie si serveur cible allumé et téléporte le joueur. Si le serveur est éteint, exécution du script example2.sh"
+    arguments:                            # Arguments de sortie du plugin, arguments envoyé au script Shell : ./script.sh %player% %server% %world%
+      #Argument-X: "%player%", "%server%", "%world%", "customArg", "123" #CustomArgument 
+      Argument-1: "%server%"
+      Argument-2: "%player%"
+      Argument-3: "%world%"
+    permission: "ShellCommand.example1"
+    countdown:
+      enabled: false                      # Active le countdown pour ce script
+      countdown-time: 20                  # Temps du countdown en seconde.
+      countdown-message-mode: 1           # "0" = Pas de message ; "1" = Message continu ; "2" = Message discontinue
+      countdown-interval-time: 5          # Intervalle de temps entre chaque message (si mode 2 choisi)
+      countdown-send-mode: 0              # "0" = Envoyé au joueur ; "1" = Envoyé au serveur ; "2" = envoyé à la console
+      #countdown-msg: "%server%, %player%, %world%, %script%, %time%"
+      countdown-msg: "&4Lancement du script %script% dans %time% secondes"
+    Father-of:                            # Father-of : "Nom du/des script(s) à exécuter après l'exécution de celui-ci" //peut ne pas être présent ou vide
+    #  - "script-2"
+    #  - "script-3"
+  # Second script
+  example2:
+    scriptname: "example2"
+    description: "Script qui lance le serveur cible."
+    arguments:
+      Argument-1: "%server%"
+      Argument-2: "%player%"
+      Argument-3: "%world%"
+    permission: "ShellCommand.example2"
+    countdown:
+      enabled: false
+    Father-of:
+      - "example3"
+  # More Script
+  example3:
+    scriptname: "example3"
+    description: "Script de téléportation final (countdown)."
+    arguments:                           # Arguments de sortie du plugin, arguments envoyé au script Shell : ./script.sh %server% %player% %world%
+      Argument-1: "%server%"
+      Argument-2: "%player%"
+      Argument-3: "1"
+      Argument-4: "ArgCustom"
+    permission: "ShellCommand.example3"
+    countdown:
+      enabled: true                       # Active le countdown pour ce script
+      countdown-time: 30                  # Temps du countdown en seconde.
+      countdown-message-mode: 2           # "0" = Pas de message ; "1" = Message continu ; "2" = Message discontinue
+      countdown-interval-time: 5          # Intervalle de temps entre chaque message (si mode 2 choisi)
+      countdown-send-mode: 1              # "0" = Envoyé au joueur ; "1" = Envoyé au serveur ; "2" = envoyé à la console
+      #countdown-msg: "%server%, %player%, %world%, %script%, %time%"
+      countdown-msg: "&3Téléportation de &6%player%&3 sur le serveur &6%server%&3 dans &4&l%time%&3 secondes"

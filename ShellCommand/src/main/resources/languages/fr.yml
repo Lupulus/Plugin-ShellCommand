@@ -1,0 +1,33 @@
+plugin.enabled: "Plugin activé"
+plugin.disabled: "Plugin désactivé"
+
+command.no_permission: "Vous n'avez pas la permission d'utiliser cette commande."
+command.usage: "Utilisation : /sc <sous-commande>"
+
+commandscript.usage: "Utilisation : /sc script <nom_du_script> -spw <server> <joueur> <monde>"
+commandscript.option: "Options possibles : -p <joueur>, -s <server>, -w <monde>"
+commandscript.missing_argument: "Il manque un argument pour l'option {option}"
+
+command.info.usage: "Utilisation : /script info <nom_du_script>"
+command.info.not_found: "Le script %scriptName% n'existe pas."
+command.info.script_info.header: "Informations sur le script %scriptName%:"
+command.info.script_info.description: "Description: %description%"
+command.info.script_info.permission: "Permission: %permission%"
+command.info.script_info.countdown_enabled: "Countdown activé: %countdown%"
+command.info.script_info.child_scripts: "Scripts fils: %childScripts%"
+command.info.script_info.no_child_scripts: "Pas de scripts fils."
+
+command.help.header: "=== Aide du plugin ShellCommand ==="
+command.help.script_execute: "/sc script <script_name> : Exécute un script."
+command.help.info_script: "/sc info <script_name> : Affiche les informations sur le script."
+command.help.list_scripts: "/sc list : Liste tous les scripts disponibles."
+command.help.reload_config: "/sc reload : Recharge la configuration."
+command.help.help_plugin: "/sc help : Affiche l'aide du Plugin."
+
+script.not_found: "Script {scriptName} introuvable."
+script.no_scripts_found: "Aucun script trouvé."
+script.execution_success: "Le script {scriptName} a été exécuté avec succès."
+script.execution_failed: "L'exécution du script {scriptName} a échoué."
+script.execution_error: "Erreur lors de l'exécution du script {scriptName}."
+
+config.reloaded: "Configuration rechargée."

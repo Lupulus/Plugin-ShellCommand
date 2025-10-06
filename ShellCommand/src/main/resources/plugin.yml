@@ -1,0 +1,13 @@
+name: ShellCommand
+version: 1.5.2
+main: fr.lupulus.shellcommand.ShellCommand.App
+api-version: 1.21.1
+commands:
+  sc:
+    description: "ShellCommand plugin command."
+    #usage: "/<command> <subcommand> [arguments]"
+    aliases: [shellcommand]
+permissions:
+  shellcommand.use:
+    description: "Permission to use ShellCommand."
+    default: true
